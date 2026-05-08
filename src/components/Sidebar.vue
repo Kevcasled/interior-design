@@ -42,8 +42,9 @@
 import { ref } from 'vue'
 import FurniturePreview from './FurniturePreview.vue'
 import { ChevronRight } from 'lucide-vue-next'
+import { usePlacement } from '../composables/usePlacement'
 
-const emit = defineEmits(['place-furniture'])
+const { requestPlacement } = usePlacement()
 let _isDragging = false
 
 const isOpen = ref(false)
@@ -71,7 +72,7 @@ const onDragEnd = () => {
 
 const onCardClick = (item) => {
   if (_isDragging) return
-  emit('place-furniture', item)
+  requestPlacement(item)
 }
 </script>
 

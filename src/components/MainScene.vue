@@ -59,7 +59,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { usePlacement } from '../composables/usePlacement'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
@@ -82,6 +83,11 @@ let cellHighlight = null
 let currentPlacementItem = null
 let isDraggingFromSidebar = false
 const CELL_SIZE = 0.5
+
+const { pendingItem } = usePlacement()
+watch(pendingItem, (item) => {
+  if (item) { enterPlacementMode(item); pendingItem.value = null }
+})
 
 const gltfLoader = new GLTFLoader()
 const GLB_MODELS = {
@@ -517,7 +523,6 @@ const onWindowResize = () => {
   renderer.setSize(canvasRef.value.clientWidth, canvasRef.value.clientHeight)
 }
 
-defineExpose({ enterPlacementMode })
 </script>
 
 <style scoped>
